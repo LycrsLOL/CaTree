@@ -1,0 +1,100 @@
+project:
+  name: CaTree-Baseline-CLEAN-Contact
+  reference: "Yang et al., Communications Biology 2024 (PNNL-CompBio/CLEAN-Contact)"
+
+storage:
+  save_dir: data
+  cache_dir: outputs/baselines/clean_contact/cache
+  pretrained_dir: outputs/baselines/clean_contact/pretrained
+  graph_dir: data/graphs
+
+datasets:
+  train:
+    csv: data/Seed42.csv
+    graph_dir: data/graphs
+    output_subdir: train
+    role: train
+  ext2025:
+    csv: data/ext2025.csv
+    graph_dir: data/graphs
+    output_subdir: ext2025
+    role: external_test
+  ext2026:
+    csv: data/ext2026.csv
+    graph_dir: data/graphs
+    output_subdir: ext2026
+    role: external_test
+
+features:
+  # seq_encoder is overridden by train_esm3.yaml (esm3) or train_esm2.yaml (esm2)
+  seq_encoder: esm3
+  esm3_dim: 1536
+  esm2_model_dir: outputs/baselines/clean_contact/pretrained/esm2_t33_650M_UR50D
+  # Full-length RoPE encoding (covers 100% of CaTree enzymes up to 1,998 aa; no 1022-aa truncation)
+  esm2_max_length: 2048
+  esm2_token_budget: 24000
+  esm2_max_batch_size: 128
+  # Frozen ResNet-50 (IMAGENET1K_V2) 3D residue contact-map encoder (exact upstream CLEAN-Contact)
+  resnet50_weights_path: outputs/baselines/clean_contact/pretrained/resnet50-11ad3fa6.pth
+  torch_home_dir: outputs/baselines/clean_contact/pretrained/torch_home
+  contact_cutoff_angstrom: 8.0
+  # Native contact map resolution up to 2048x2048 (covers 100% of CaTree enzymes with zero downsampling)
+  max_native_len: 2048
+  contact_imagenet_norm: false
+  num_workers: 8
+
+model:
+  # Exact upstream CLEAN-Contact main-text addition fusion network (LayerNormNet1)
+  fusion_mode: addition
+  hidden_dim: 512
+  out_dim: 256
+  dropout: 0.1
+  input_layernorm: false
+  # Overridden in train_esm3.yaml (train_zscore) vs train_esm2.yaml (none)
+  feature_norm: none
+  init_normalize_modalities: true
+
+train:
+  # Exact CaTree split & dynamic label encoding protocol
+  split_strategy: csv_column
+  split_column: split
+  dynamic_label_encoding: true
+  # Aligned with CaTree outer epoch / early-stopping / validation selection protocol:
+  # 100 outer epochs x 70 triplet iterations = 7,000 upstream CLEAN-Contact triplet epochs
+  epochs: 100
+  triplet_steps_per_epoch: 70
+  adaptive_rate_steps: 100
+  reset_optimizer_on_refresh: true
+  optimizer: adam
+  learning_rate: 5.0e-4
+  weight_decay: 0.0
+  triplet_margin: 1.0
+  hard_neg_k: 30
+  triplets_per_ec: 4
+  gradient_clip_norm: 1.0
+  # Multi-EC fairness fix: never sample a protein carrying the anchor EC4 as a negative
+  exclude_multiec_false_negatives: true
+  # Faithful upstream singleton augmentation (auto-skips on Seed41/42/43 where min_support=10)
+  singleton_mutants: 10
+  # Identical to CaTree validation-only model selection & early stopping
+  monitor_metric: val_ec4_f1_micro
+  monitor_mode: max
+  selection_decoder: max_separation
+  early_stopping_patience: 20
+  seed: 42
+  device: cuda
+  distributed: auto
+  dist_backend: nccl
+  dist_url: env://
+  dist_timeout_seconds: 7200
+
+metrics:
+  # Exact CaTree evaluation standard (Micro Precision, Micro Recall, Micro F1)
+  profile: micro
+  maxsep_top_k: 10
+  threshold_mode: global_micro_f1
+  threshold_steps: 181
+  threshold_min: 0.05
+  threshold_max: 0.95
+  core_threshold_cv_folds: 3
+  threshold_calibration_seed: 42

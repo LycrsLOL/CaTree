@@ -1,0 +1,81 @@
+project:
+  name: CaTree-Baseline-GraphEC
+  reference: "Song et al., Nature Communications 2024 (biomed-AI/GraphEC)"
+
+storage:
+  save_dir: data
+  graph_dir: data/graphs
+
+datasets:
+  train:
+    csv: data/Seed42.csv
+    graph_dir: data/graphs
+    output_subdir: train
+    role: train
+  ext2025:
+    csv: data/ext2025.csv
+    graph_dir: data/graphs
+    output_subdir: ext2025
+    role: external_test
+  ext2026:
+    csv: data/ext2026.csv
+    graph_dir: data/graphs
+    output_subdir: ext2026
+    role: external_test
+
+model:
+  # Exact biomed-AI/GraphEC architecture adapted cleanly to CaTree's ESM-3 (1536-d) + 10A 3D graphs
+  esm_dim: 1536
+  stage1_hidden_dim: 256
+  stage1_num_layers: 4
+  stage1_dropout: 0.2
+  hidden_dim: 256
+  num_layers: 3
+  dropout: 0.1
+  attention_heads: 8
+  seq_weight: 0.2
+
+loss:
+  # Exact GraphEC BCEWithLogitsLoss with CaTree-aligned EC1-EC4 level weights
+  ec_level_weights:
+    ec1: 0.5
+    ec2: 0.8
+    ec3: 1.0
+    ec4: 1.3
+
+train:
+  split_strategy: csv_column
+  split_column: split
+  dynamic_label_encoding: true
+  # Stage 1 (GraphEC-AS) strictly on train active sites (zero val/test leakage)
+  stage1_epochs: 20
+  stage1_patience: 6
+  stage1_batch_size: 32
+  stage1_learning_rate: 1.0e-3
+  stage1_pos_weight: 15.0
+  # Stage 2 (GraphEC) budget strictly matched to CaTree (epochs=100, patience=20, batch=32/GPU)
+  epochs: 100
+  warmup_epochs: 4
+  min_lr_ratio: 0.02
+  batch_size: 32
+  eval_batch_size: 64
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-4
+  gradient_clip_norm: 1.0
+  early_stopping_patience: 20
+  monitor_metric: val_ec4_f1_micro
+  monitor_mode: max
+  num_workers: 4
+  amp: true
+  seed: 42
+  device: cuda
+  distributed: auto
+  dist_backend: nccl
+
+metrics:
+  profile: micro
+  threshold_mode: global_micro_f1
+  threshold_steps: 196
+  threshold_min: 0.02
+  threshold_max: 0.995
+  threshold_calibration_seed: 42

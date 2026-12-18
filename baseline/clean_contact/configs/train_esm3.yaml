@@ -1,0 +1,82 @@
+# Representation-Matched Fair CLEAN-Contact (ESM-3 + ResNet-50 8A Contact Maps)
+# Eliminates PLM backbone confounding against CaTree (both use identical ESM-3 1536-d embeddings
+# and identical uncompleted 3D residue graphs from train_no_structure_completion/train/graph).
+extends: base.yaml
+default_profile: seed42
+
+features:
+  seq_encoder: esm3
+  esm3_dim: 1536
+
+model:
+  # Train-only per-channel z-score standardization eliminates ESM-3's ~1e4 outlier channels
+  # (ch 1361/1489) and balances ESM-3 (std~43-1108) with ResNet-50 (std~0.02) with zero leakage.
+  feature_norm: train_zscore
+  init_normalize_modalities: true
+
+profiles:
+  seed41:
+    storage:
+      project_artifact_dir: outputs/baselines/clean_contact_esm3/seed41
+      checkpoint_dir: outputs/baselines/clean_contact_esm3/seed41/checkpoints
+      metrics_dir: outputs/baselines/clean_contact_esm3/seed41/metrics
+      predictions_dir: outputs/baselines/clean_contact_esm3/seed41/predictions
+      manifest_dir: outputs/baselines/clean_contact_esm3/seed41/manifests
+      reproducibility_dir: outputs/baselines/clean_contact_esm3/seed41/reproducibility
+      catree_reference_split_dir: outputs/splits/seed41
+      catree_reference_label_map_dir: outputs/label_maps/seed41
+    runtime_outputs:
+      log_dir: outputs/baselines/clean_contact_esm3/seed41/logs
+    datasets:
+      train:
+        csv: data/Seed41.csv
+    train:
+      seed: 41
+    metrics:
+      threshold_calibration_seed: 41
+    run:
+      name: clean_contact_esm3_seed41
+
+  seed42:
+    storage:
+      project_artifact_dir: outputs/baselines/clean_contact_esm3/seed42
+      checkpoint_dir: outputs/baselines/clean_contact_esm3/seed42/checkpoints
+      metrics_dir: outputs/baselines/clean_contact_esm3/seed42/metrics
+      predictions_dir: outputs/baselines/clean_contact_esm3/seed42/predictions
+      manifest_dir: outputs/baselines/clean_contact_esm3/seed42/manifests
+      reproducibility_dir: outputs/baselines/clean_contact_esm3/seed42/reproducibility
+      catree_reference_split_dir: outputs/splits/seed42
+      catree_reference_label_map_dir: outputs/label_maps/seed42
+    runtime_outputs:
+      log_dir: outputs/baselines/clean_contact_esm3/seed42/logs
+    datasets:
+      train:
+        csv: data/Seed42.csv
+    train:
+      seed: 42
+    metrics:
+      threshold_calibration_seed: 42
+    run:
+      name: clean_contact_esm3_seed42
+
+  seed43:
+    storage:
+      project_artifact_dir: outputs/baselines/clean_contact_esm3/seed43
+      checkpoint_dir: outputs/baselines/clean_contact_esm3/seed43/checkpoints
+      metrics_dir: outputs/baselines/clean_contact_esm3/seed43/metrics
+      predictions_dir: outputs/baselines/clean_contact_esm3/seed43/predictions
+      manifest_dir: outputs/baselines/clean_contact_esm3/seed43/manifests
+      reproducibility_dir: outputs/baselines/clean_contact_esm3/seed43/reproducibility
+      catree_reference_split_dir: outputs/splits/seed43
+      catree_reference_label_map_dir: outputs/label_maps/seed43
+    runtime_outputs:
+      log_dir: outputs/baselines/clean_contact_esm3/seed43/logs
+    datasets:
+      train:
+        csv: data/Seed43.csv
+    train:
+      seed: 43
+    metrics:
+      threshold_calibration_seed: 43
+    run:
+      name: clean_contact_esm3_seed43

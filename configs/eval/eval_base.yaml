@@ -1,0 +1,39 @@
+# Base evaluation template for CaTree (supports --profile test / ext2025 / ext2026)
+# Override checkpoint & seed via CLI (--checkpoint <path/to/best.pt>, or set extends_profile).
+extends: catree.yaml
+extends_profile: seed42
+mode: evaluate
+default_profile: test
+
+evaluate:
+  checkpoint: outputs/catree/full/seed42/checkpoints/best.pt
+  device: cuda
+  allow_overwrite: true
+
+profiles:
+  test:
+    run:
+      name: eval_test
+    evaluate:
+      dataset: test
+      expected_num_graphs: 2800
+      protocol: micro_prf1_evaluation
+      output_filename: evaluation_test_best.json
+
+  ext2025:
+    run:
+      name: eval_ext2025
+    evaluate:
+      dataset: ext2025
+      expected_num_graphs: 143
+      protocol: micro_prf1_external_ext2025
+      output_filename: evaluation_ext2025.json
+
+  ext2026:
+    run:
+      name: eval_ext2026
+    evaluate:
+      dataset: ext2026
+      expected_num_graphs: 295
+      protocol: micro_prf1_external_ext2026
+      output_filename: evaluation_ext2026.json

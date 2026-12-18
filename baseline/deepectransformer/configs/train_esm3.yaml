@@ -1,0 +1,81 @@
+extends: base.yaml
+default_profile: seed42
+
+model:
+  # Representation-matched DeepECtransformer (Nature Communications 2023):
+  # Exact ProtBertConvEC backbone (2-layer BERT 128d/8h/256ffn + 2x Conv2D + MaxPool + FocalLoss gamma=1.0)
+  # fed CaTree's exact 1536-d per-residue ESM-3 embeddings for strict representation fairness.
+  input_mode: esm3
+  esm_dim: 1536
+
+train:
+  num_workers: 2
+  batch_size: 64
+  eval_batch_size: 128
+
+profiles:
+  seed41:
+    storage:
+      project_artifact_dir: outputs/baselines/deepectransformer_esm3/seed41
+      checkpoint_dir: outputs/baselines/deepectransformer_esm3/seed41/checkpoints
+      metrics_dir: outputs/baselines/deepectransformer_esm3/seed41/metrics
+      predictions_dir: outputs/baselines/deepectransformer_esm3/seed41/predictions
+      manifest_dir: outputs/baselines/deepectransformer_esm3/seed41/manifests
+      reproducibility_dir: outputs/baselines/deepectransformer_esm3/seed41/reproducibility
+      catree_reference_split_dir: outputs/splits/seed41
+      catree_reference_label_map_dir: outputs/label_maps/seed41
+    runtime_outputs:
+      log_dir: outputs/baselines/deepectransformer_esm3/seed41/logs
+    datasets:
+      train:
+        csv: data/Seed41.csv
+    train:
+      seed: 41
+    metrics:
+      threshold_calibration_seed: 41
+    run:
+      name: deepectransformer_esm3_seed41
+
+  seed42:
+    storage:
+      project_artifact_dir: outputs/baselines/deepectransformer_esm3/seed42
+      checkpoint_dir: outputs/baselines/deepectransformer_esm3/seed42/checkpoints
+      metrics_dir: outputs/baselines/deepectransformer_esm3/seed42/metrics
+      predictions_dir: outputs/baselines/deepectransformer_esm3/seed42/predictions
+      manifest_dir: outputs/baselines/deepectransformer_esm3/seed42/manifests
+      reproducibility_dir: outputs/baselines/deepectransformer_esm3/seed42/reproducibility
+      catree_reference_split_dir: outputs/splits/seed42
+      catree_reference_label_map_dir: outputs/label_maps/seed42
+    runtime_outputs:
+      log_dir: outputs/baselines/deepectransformer_esm3/seed42/logs
+    datasets:
+      train:
+        csv: data/Seed42.csv
+    train:
+      seed: 42
+    metrics:
+      threshold_calibration_seed: 42
+    run:
+      name: deepectransformer_esm3_seed42
+
+  seed43:
+    storage:
+      project_artifact_dir: outputs/baselines/deepectransformer_esm3/seed43
+      checkpoint_dir: outputs/baselines/deepectransformer_esm3/seed43/checkpoints
+      metrics_dir: outputs/baselines/deepectransformer_esm3/seed43/metrics
+      predictions_dir: outputs/baselines/deepectransformer_esm3/seed43/predictions
+      manifest_dir: outputs/baselines/deepectransformer_esm3/seed43/manifests
+      reproducibility_dir: outputs/baselines/deepectransformer_esm3/seed43/reproducibility
+      catree_reference_split_dir: outputs/splits/seed43
+      catree_reference_label_map_dir: outputs/label_maps/seed43
+    runtime_outputs:
+      log_dir: outputs/baselines/deepectransformer_esm3/seed43/logs
+    datasets:
+      train:
+        csv: data/Seed43.csv
+    train:
+      seed: 43
+    metrics:
+      threshold_calibration_seed: 43
+    run:
+      name: deepectransformer_esm3_seed43

@@ -1,0 +1,21 @@
+# Decoding Ablation: CaTree (Std Fallback) — fixed min_prob = 0.15 without threshold scaling
+extends: eval/eval_base.yaml
+mode: evaluate
+default_profile: test
+
+metrics:
+  profile: full
+  low_max_support: 10
+  bootstrap_resamples: 0
+  hierarchy_postprocess: top_down_threshold
+  hierarchy_fallback_margin_ratio: 2.0
+  hierarchy_fallback_min_prob: 0.15
+  hierarchy_fallback_min_prob_ratio: 0.0
+  joint_threshold_optimization: true
+
+evaluate:
+  hierarchy_postprocess: top_down_threshold
+  hierarchy_fallback_margin_ratio: 2.0
+  hierarchy_fallback_min_prob: 0.15
+  hierarchy_fallback_min_prob_ratio: 0.0
+  joint_threshold_optimization: true

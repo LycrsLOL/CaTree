@@ -1,0 +1,72 @@
+# CaTree Controlled Single-Factor Ablation: w/o ESM-3 Input Pre-Norm
+# Strictly inherits all finalized CaTree settings from configs/catree.yaml.
+extends: catree.yaml
+default_profile: seed42
+
+model:
+  use_input_prenorm: false
+
+profiles:
+  seed41:
+    storage:
+      project_artifact_dir: outputs/catree/ablations/a03_no_input_prenorm/seed41
+      manifest_dir: outputs/catree/ablations/a03_no_input_prenorm/seed41/manifests
+      checkpoint_dir: outputs/catree/ablations/a03_no_input_prenorm/seed41/checkpoints
+      label_map_dir: outputs/label_maps/seed41
+      split_dir: outputs/splits/seed41
+      metrics_dir: outputs/catree/ablations/a03_no_input_prenorm/seed41/metrics
+      reproducibility_dir: outputs/catree/ablations/a03_no_input_prenorm/seed41/reproducibility
+    runtime_outputs:
+      log_dir: outputs/catree/ablations/a03_no_input_prenorm/seed41/logs
+    datasets:
+      train:
+        csv: data/Seed41.csv
+    train:
+      seed: 41
+    metrics:
+      threshold_calibration_seed: 41
+      bootstrap_seed: 41
+    run:
+      name: a03_no_input_prenorm_seed41
+  seed42:
+    storage:
+      project_artifact_dir: outputs/catree/ablations/a03_no_input_prenorm/seed42
+      manifest_dir: outputs/catree/ablations/a03_no_input_prenorm/seed42/manifests
+      checkpoint_dir: outputs/catree/ablations/a03_no_input_prenorm/seed42/checkpoints
+      label_map_dir: outputs/label_maps/seed42
+      split_dir: outputs/splits/seed42
+      metrics_dir: outputs/catree/ablations/a03_no_input_prenorm/seed42/metrics
+      reproducibility_dir: outputs/catree/ablations/a03_no_input_prenorm/seed42/reproducibility
+    runtime_outputs:
+      log_dir: outputs/catree/ablations/a03_no_input_prenorm/seed42/logs
+    datasets:
+      train:
+        csv: data/Seed42.csv
+    train:
+      seed: 42
+    metrics:
+      threshold_calibration_seed: 42
+      bootstrap_seed: 42
+    run:
+      name: a03_no_input_prenorm_seed42
+  seed43:
+    storage:
+      project_artifact_dir: outputs/catree/ablations/a03_no_input_prenorm/seed43
+      manifest_dir: outputs/catree/ablations/a03_no_input_prenorm/seed43/manifests
+      checkpoint_dir: outputs/catree/ablations/a03_no_input_prenorm/seed43/checkpoints
+      label_map_dir: outputs/label_maps/seed43
+      split_dir: outputs/splits/seed43
+      metrics_dir: outputs/catree/ablations/a03_no_input_prenorm/seed43/metrics
+      reproducibility_dir: outputs/catree/ablations/a03_no_input_prenorm/seed43/reproducibility
+    runtime_outputs:
+      log_dir: outputs/catree/ablations/a03_no_input_prenorm/seed43/logs
+    datasets:
+      train:
+        csv: data/Seed43.csv
+    train:
+      seed: 43
+    metrics:
+      threshold_calibration_seed: 43
+      bootstrap_seed: 43
+    run:
+      name: a03_no_input_prenorm_seed43

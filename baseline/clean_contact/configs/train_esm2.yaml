@@ -1,0 +1,82 @@
+# Canonical Faithful CLEAN-Contact (ESM-2 650M + ResNet-50 8A Contact Maps)
+# Reproduces Yang et al. (Communications Biology 2024) with its published ESM-2 + ResNet-50
+# dual-modality representation on CaTree's exact 3-seed splits & matched 3D structures.
+extends: base.yaml
+default_profile: seed42
+
+features:
+  seq_encoder: esm2
+  esm2_max_length: 2048
+
+model:
+  # ESM-2 (std~0.05, norm~7.0) and ResNet-50 (std~0.02, norm~10.1) are already naturally
+  # scale-balanced; feature_norm=none preserves exact verbatim upstream LayerNormNet1.
+  feature_norm: none
+  init_normalize_modalities: false
+
+profiles:
+  seed41:
+    storage:
+      project_artifact_dir: outputs/baselines/clean_contact_esm2/seed41
+      checkpoint_dir: outputs/baselines/clean_contact_esm2/seed41/checkpoints
+      metrics_dir: outputs/baselines/clean_contact_esm2/seed41/metrics
+      predictions_dir: outputs/baselines/clean_contact_esm2/seed41/predictions
+      manifest_dir: outputs/baselines/clean_contact_esm2/seed41/manifests
+      reproducibility_dir: outputs/baselines/clean_contact_esm2/seed41/reproducibility
+      catree_reference_split_dir: outputs/splits/seed41
+      catree_reference_label_map_dir: outputs/label_maps/seed41
+    runtime_outputs:
+      log_dir: outputs/baselines/clean_contact_esm2/seed41/logs
+    datasets:
+      train:
+        csv: data/Seed41.csv
+    train:
+      seed: 41
+    metrics:
+      threshold_calibration_seed: 41
+    run:
+      name: clean_contact_esm2_seed41
+
+  seed42:
+    storage:
+      project_artifact_dir: outputs/baselines/clean_contact_esm2/seed42
+      checkpoint_dir: outputs/baselines/clean_contact_esm2/seed42/checkpoints
+      metrics_dir: outputs/baselines/clean_contact_esm2/seed42/metrics
+      predictions_dir: outputs/baselines/clean_contact_esm2/seed42/predictions
+      manifest_dir: outputs/baselines/clean_contact_esm2/seed42/manifests
+      reproducibility_dir: outputs/baselines/clean_contact_esm2/seed42/reproducibility
+      catree_reference_split_dir: outputs/splits/seed42
+      catree_reference_label_map_dir: outputs/label_maps/seed42
+    runtime_outputs:
+      log_dir: outputs/baselines/clean_contact_esm2/seed42/logs
+    datasets:
+      train:
+        csv: data/Seed42.csv
+    train:
+      seed: 42
+    metrics:
+      threshold_calibration_seed: 42
+    run:
+      name: clean_contact_esm2_seed42
+
+  seed43:
+    storage:
+      project_artifact_dir: outputs/baselines/clean_contact_esm2/seed43
+      checkpoint_dir: outputs/baselines/clean_contact_esm2/seed43/checkpoints
+      metrics_dir: outputs/baselines/clean_contact_esm2/seed43/metrics
+      predictions_dir: outputs/baselines/clean_contact_esm2/seed43/predictions
+      manifest_dir: outputs/baselines/clean_contact_esm2/seed43/manifests
+      reproducibility_dir: outputs/baselines/clean_contact_esm2/seed43/reproducibility
+      catree_reference_split_dir: outputs/splits/seed43
+      catree_reference_label_map_dir: outputs/label_maps/seed43
+    runtime_outputs:
+      log_dir: outputs/baselines/clean_contact_esm2/seed43/logs
+    datasets:
+      train:
+        csv: data/Seed43.csv
+    train:
+      seed: 43
+    metrics:
+      threshold_calibration_seed: 43
+    run:
+      name: clean_contact_esm2_seed43

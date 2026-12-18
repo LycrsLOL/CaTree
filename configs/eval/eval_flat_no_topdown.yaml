@@ -1,0 +1,17 @@
+# Decoding Ablation: w/o Top-Down Decoding — flat unconstrained per-level thresholding
+extends: eval/eval_base.yaml
+mode: evaluate
+default_profile: test
+
+metrics:
+  profile: full
+  low_max_support: 10
+  bootstrap_resamples: 0
+  hierarchy_postprocess: none
+  hierarchy_fallback_margin_ratio: 0.0
+  joint_threshold_optimization: false
+
+evaluate:
+  hierarchy_postprocess: none
+  hierarchy_fallback_margin_ratio: 0.0
+  joint_threshold_optimization: false

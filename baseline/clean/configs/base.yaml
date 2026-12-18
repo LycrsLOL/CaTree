@@ -1,0 +1,76 @@
+project:
+  name: CaTree-Baseline-CLEAN
+  reference: "Yu et al., Science 2023 (tttianhao/CLEAN)"
+
+storage:
+  save_dir: data
+  # Shares pre-extracted ESM-3 mean embeddings cache with CLEAN-Contact
+  cache_dir: outputs/baselines/clean_contact/cache
+  graph_dir: data/graphs
+
+datasets:
+  train:
+    csv: data/Seed42.csv
+    graph_dir: data/graphs
+    output_subdir: train
+    role: train
+  ext2025:
+    csv: data/ext2025.csv
+    graph_dir: data/graphs
+    output_subdir: ext2025
+    role: external_test
+  ext2026:
+    csv: data/ext2026.csv
+    graph_dir: data/graphs
+    output_subdir: ext2026
+    role: external_test
+
+features:
+  seq_encoder: esm3
+  esm3_dim: 1536
+  num_workers: 4
+
+model:
+  # Exact upstream CLEAN LayerNormNet(in_dim, 512, 128, dropout=0.1) without L2 norm
+  hidden_dim: 512
+  out_dim: 128
+  dropout: 0.1
+  # Train-only per-channel z-score neutralizes ESM-3 outlier channels (~1e4) with zero leakage
+  feature_norm: train_zscore
+
+train:
+  split_strategy: csv_column
+  split_column: split
+  dynamic_label_encoding: true
+  # Fair budget aligned with CaTree & CLEAN-Contact:
+  # 100 outer epochs x 70 triplet steps = 7,000 triplet epochs (exceeds upstream 2,000),
+  # early stopping patience=20 on val_ec4_f1_micro.
+  epochs: 100
+  triplet_steps_per_epoch: 70
+  adaptive_rate_steps: 100
+  reset_optimizer_on_refresh: true
+  learning_rate: 5.0e-4
+  weight_decay: 0.0
+  triplet_margin: 1.0
+  hard_neg_k: 30
+  triplets_per_ec: 4
+  batch_size: 2048
+  gradient_clip_norm: 1.0
+  exclude_multiec_false_negatives: true
+  singleton_mutants: 10
+  monitor_metric: val_ec4_f1_micro
+  monitor_mode: max
+  early_stopping_patience: 20
+  seed: 42
+  device: cuda
+  distributed: auto
+  dist_backend: nccl
+
+metrics:
+  profile: micro
+  maxsep_top_k: 10
+  threshold_mode: global_micro_f1
+  threshold_steps: 181
+  threshold_min: 0.05
+  threshold_max: 0.95
+  threshold_calibration_seed: 42

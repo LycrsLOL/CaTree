@@ -1,0 +1,69 @@
+extends: base.yaml
+default_profile: seed42
+
+profiles:
+  seed41:
+    storage:
+      project_artifact_dir: outputs/baselines/deepectransformer/seed41
+      checkpoint_dir: outputs/baselines/deepectransformer/seed41/checkpoints
+      metrics_dir: outputs/baselines/deepectransformer/seed41/metrics
+      predictions_dir: outputs/baselines/deepectransformer/seed41/predictions
+      manifest_dir: outputs/baselines/deepectransformer/seed41/manifests
+      reproducibility_dir: outputs/baselines/deepectransformer/seed41/reproducibility
+      catree_reference_split_dir: outputs/splits/seed41
+      catree_reference_label_map_dir: outputs/label_maps/seed41
+    runtime_outputs:
+      log_dir: outputs/baselines/deepectransformer/seed41/logs
+    datasets:
+      train:
+        csv: data/Seed41.csv
+    train:
+      seed: 41
+    metrics:
+      threshold_calibration_seed: 41
+    run:
+      name: deepectransformer_seed41
+
+  seed42:
+    storage:
+      project_artifact_dir: outputs/baselines/deepectransformer/seed42
+      checkpoint_dir: outputs/baselines/deepectransformer/seed42/checkpoints
+      metrics_dir: outputs/baselines/deepectransformer/seed42/metrics
+      predictions_dir: outputs/baselines/deepectransformer/seed42/predictions
+      manifest_dir: outputs/baselines/deepectransformer/seed42/manifests
+      reproducibility_dir: outputs/baselines/deepectransformer/seed42/reproducibility
+      catree_reference_split_dir: outputs/splits/seed42
+      catree_reference_label_map_dir: outputs/label_maps/seed42
+    runtime_outputs:
+      log_dir: outputs/baselines/deepectransformer/seed42/logs
+    datasets:
+      train:
+        csv: data/Seed42.csv
+    train:
+      seed: 42
+    metrics:
+      threshold_calibration_seed: 42
+    run:
+      name: deepectransformer_seed42
+
+  seed43:
+    storage:
+      project_artifact_dir: outputs/baselines/deepectransformer/seed43
+      checkpoint_dir: outputs/baselines/deepectransformer/seed43/checkpoints
+      metrics_dir: outputs/baselines/deepectransformer/seed43/metrics
+      predictions_dir: outputs/baselines/deepectransformer/seed43/predictions
+      manifest_dir: outputs/baselines/deepectransformer/seed43/manifests
+      reproducibility_dir: outputs/baselines/deepectransformer/seed43/reproducibility
+      catree_reference_split_dir: outputs/splits/seed43
+      catree_reference_label_map_dir: outputs/label_maps/seed43
+    runtime_outputs:
+      log_dir: outputs/baselines/deepectransformer/seed43/logs
+    datasets:
+      train:
+        csv: data/Seed43.csv
+    train:
+      seed: 43
+    metrics:
+      threshold_calibration_seed: 43
+    run:
+      name: deepectransformer_seed43

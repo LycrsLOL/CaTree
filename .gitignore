@@ -1,0 +1,24 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Large data, graphs, weights, and experiment outputs
+data/*.csv
+data/graphs/
+data/structures/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.log

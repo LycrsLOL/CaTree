@@ -1,0 +1,82 @@
+# CaTree Controlled Single-Factor Ablation: w/o Regularization & EMA
+# Strictly inherits all finalized CaTree settings from configs/catree.yaml.
+extends: catree.yaml
+default_profile: seed42
+
+model:
+  drop_path_rate: 0.0
+  edge_drop_rate: 0.0
+
+train:
+  weight_decay: 0.01
+  decoupled_weight_decay: false
+  ema:
+    enabled: false
+  data_augmentation:
+    node_feature_mask:
+      enabled: false
+
+profiles:
+  seed41:
+    storage:
+      project_artifact_dir: outputs/catree/ablations/a05_no_reg_ema/seed41
+      manifest_dir: outputs/catree/ablations/a05_no_reg_ema/seed41/manifests
+      checkpoint_dir: outputs/catree/ablations/a05_no_reg_ema/seed41/checkpoints
+      label_map_dir: outputs/label_maps/seed41
+      split_dir: outputs/splits/seed41
+      metrics_dir: outputs/catree/ablations/a05_no_reg_ema/seed41/metrics
+      reproducibility_dir: outputs/catree/ablations/a05_no_reg_ema/seed41/reproducibility
+    runtime_outputs:
+      log_dir: outputs/catree/ablations/a05_no_reg_ema/seed41/logs
+    datasets:
+      train:
+        csv: data/Seed41.csv
+    train:
+      seed: 41
+    metrics:
+      threshold_calibration_seed: 41
+      bootstrap_seed: 41
+    run:
+      name: a05_no_reg_ema_seed41
+  seed42:
+    storage:
+      project_artifact_dir: outputs/catree/ablations/a05_no_reg_ema/seed42
+      manifest_dir: outputs/catree/ablations/a05_no_reg_ema/seed42/manifests
+      checkpoint_dir: outputs/catree/ablations/a05_no_reg_ema/seed42/checkpoints
+      label_map_dir: outputs/label_maps/seed42
+      split_dir: outputs/splits/seed42
+      metrics_dir: outputs/catree/ablations/a05_no_reg_ema/seed42/metrics
+      reproducibility_dir: outputs/catree/ablations/a05_no_reg_ema/seed42/reproducibility
+    runtime_outputs:
+      log_dir: outputs/catree/ablations/a05_no_reg_ema/seed42/logs
+    datasets:
+      train:
+        csv: data/Seed42.csv
+    train:
+      seed: 42
+    metrics:
+      threshold_calibration_seed: 42
+      bootstrap_seed: 42
+    run:
+      name: a05_no_reg_ema_seed42
+  seed43:
+    storage:
+      project_artifact_dir: outputs/catree/ablations/a05_no_reg_ema/seed43
+      manifest_dir: outputs/catree/ablations/a05_no_reg_ema/seed43/manifests
+      checkpoint_dir: outputs/catree/ablations/a05_no_reg_ema/seed43/checkpoints
+      label_map_dir: outputs/label_maps/seed43
+      split_dir: outputs/splits/seed43
+      metrics_dir: outputs/catree/ablations/a05_no_reg_ema/seed43/metrics
+      reproducibility_dir: outputs/catree/ablations/a05_no_reg_ema/seed43/reproducibility
+    runtime_outputs:
+      log_dir: outputs/catree/ablations/a05_no_reg_ema/seed43/logs
+    datasets:
+      train:
+        csv: data/Seed43.csv
+    train:
+      seed: 43
+    metrics:
+      threshold_calibration_seed: 43
+      bootstrap_seed: 43
+    run:
+      name: a05_no_reg_ema_seed43
