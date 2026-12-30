@@ -1,0 +1,35 @@
+HEADER    SYNTHETIC ENZYME BACKBONE DEMO          19-DEC-26   DEMO
+TITLE     MINIMAL 32-RESIDUE C-ALPHA BACKBONE FOR CATREE PREDICT DEMO
+ATOM      1  CA  MET A   1       2.300   0.000   0.000  1.00 95.00           C
+ATOM      2  CA  LYS A   2      -0.399   2.265   1.500  1.00 95.00           C
+ATOM      3  CA  THR A   3      -2.161  -0.787   3.000  1.00 95.00           C
+ATOM      4  CA  ALA A   4       1.150  -1.992   4.500  1.00 95.00           C
+ATOM      5  CA  TYR A   5       1.762   1.478   6.000  1.00 95.00           C
+ATOM      6  CA  ILE A   6      -1.762   1.478   7.500  1.00 95.00           C
+ATOM      7  CA  ALA A   7      -1.150  -1.992   9.000  1.00 95.00           C
+ATOM      8  CA  LYS A   8       2.161  -0.787  10.500  1.00 95.00           C
+ATOM      9  CA  GLN A   9       0.399   2.265  12.000  1.00 95.00           C
+ATOM     10  CA  ARG A  10      -2.300   0.000  13.500  1.00 95.00           C
+ATOM     11  CA  GLN A  11       0.399  -2.265  15.000  1.00 95.00           C
+ATOM     12  CA  ILE A  12       2.161   0.787  16.500  1.00 95.00           C
+ATOM     13  CA  SER A  13      -1.150   1.992  18.000  1.00 95.00           C
+ATOM     14  CA  PHE A  14      -1.762  -1.478  19.500  1.00 95.00           C
+ATOM     15  CA  VAL A  15       1.762  -1.478  21.000  1.00 95.00           C
+ATOM     16  CA  LYS A  16       4.500   0.500  21.500  1.00 92.00           C
+ATOM     17  CA  SER A  17       7.200   1.500  20.000  1.00 92.00           C
+ATOM     18  CA  HIS A  18       8.800   0.000  18.000  1.00 95.00           C
+ATOM     19  CA  PHE A  19       6.101  -2.265  16.500  1.00 95.00           C
+ATOM     20  CA  SER A  20       4.339   0.787  15.000  1.00 95.00           C
+ATOM     21  CA  ARG A  21       7.650   1.992  13.500  1.00 95.00           C
+ATOM     22  CA  GLN A  22       8.262  -1.478  12.000  1.00 95.00           C
+ATOM     23  CA  LEU A  23       4.738  -1.478  10.500  1.00 95.00           C
+ATOM     24  CA  GLU A  24       5.350   1.992   9.000  1.00 95.00           C
+ATOM     25  CA  GLU A  25       8.661   0.787   7.500  1.00 95.00           C
+ATOM     26  CA  ARG A  26       6.899  -2.265   6.000  1.00 95.00           C
+ATOM     27  CA  LEU A  27       4.200   0.000   4.500  1.00 95.00           C
+ATOM     28  CA  GLY A  28       6.899   2.265   3.000  1.00 95.00           C
+ATOM     29  CA  LEU A  29       8.661  -0.787   1.500  1.00 95.00           C
+ATOM     30  CA  ILE A  30       5.350  -1.992   0.000  1.00 95.00           C
+ATOM     31  CA  GLU A  31       4.738   1.478  -1.500  1.00 95.00           C
+ATOM     32  CA  VAL A  32       8.262   1.478  -3.000  1.00 95.00           C
+END

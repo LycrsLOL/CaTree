@@ -7,3 +7,6 @@ torch-geometric>=2.5
 tqdm>=4.65
 matplotlib>=3.8
 openpyxl>=3.1
+# Required for raw-FASTA ESM-3 (`esm3-sm-open-v1`) embedding extraction in `catree predict`:
+esm>=3.1.0
+huggingface-hub>=0.23.0

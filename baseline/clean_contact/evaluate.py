@@ -87,7 +87,7 @@ def _output_filename_for_dataset(dataset: str) -> str:
 
 
 def _expected_count_for_dataset(dataset: str) -> int | None:
-    return {"test": 2800, "val": 2800, "ext2025": 143, "ext2026": 295}.get(dataset)
+    return {"test": 2800, "val": 2800, "ext2025": 142, "ext2026": 164}.get(dataset)
 
 
 def run_evaluate(

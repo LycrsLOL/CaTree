@@ -1,4 +1,4 @@
-"""CaTree Module 1 (3D Folding & Cleft-Burial Encoding): Multiscale 3D geometric edge encoder."""
+"""CaTree Module 1 (Sequence Conservation and Pocket-Structure Encoding): Multiscale 3D geometric edge encoder."""
 from __future__ import annotations
 
 import math

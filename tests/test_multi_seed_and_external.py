@@ -126,8 +126,8 @@ def test_repo_3seed_and_external_configs():
         e_2025 = load_config(eval_path, profile="ext2025")
         e_2026 = load_config(eval_path, profile="ext2026")
         assert e_test["evaluate"]["dataset"] == "test" and e_test["evaluate"]["expected_num_graphs"] == 2800
-        assert e_2025["evaluate"]["dataset"] == "ext2025" and e_2025["evaluate"]["expected_num_graphs"] == 143
-        assert e_2026["evaluate"]["dataset"] == "ext2026" and e_2026["evaluate"]["expected_num_graphs"] == 295
+        assert e_2025["evaluate"]["dataset"] == "ext2025" and e_2025["evaluate"]["expected_num_graphs"] == 142
+        assert e_2026["evaluate"]["dataset"] == "ext2026" and e_2026["evaluate"]["expected_num_graphs"] == 164
         assert e_test["datasets"]["train"]["csv"].endswith("data/Seed42.csv")
 
 

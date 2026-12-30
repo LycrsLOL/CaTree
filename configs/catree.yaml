@@ -2,7 +2,7 @@
 # CaTree: Streamlined Finalized Configuration (7,178,643 trainable parameters)
 # ==============================================================================
 # Three tightly coupled architectural modules:
-#   1. 3D Folding & Cleft-Burial Encoding
+#   1. Sequence Conservation and Pocket-Structure Encoding
 #      - Online per-residue FP32 Input Pre-Norm LayerNorm(1536) -> Linear(512) -> LN -> PReLU -> Dropout(0.10)
 #      - Online 4D biophysical residue contact-burial encoding (gated residual, init=0.1)
 #      - 28D -> 64D multiscale 3D geometric edge encoder (16D cosine-cutoff RBF + 1/(1+d) + peptide flag + 10D SeqSep)
@@ -10,7 +10,7 @@
 #      - 4-layer, 8-head edge-conditioned Post-LN + ReLU residual GATv2 (D=512, no self-loops, Dropout=0.25)
 #      - Backbone-preserving non-covalent EdgeDrop(0.10), graph-level DropPath(0 -> 0.10), feature masking, EMA(0.997)
 #      - Mean-anchored 8-head attention pooling (gate_init=0.05) + global ESM-3 residual + 256D SupCon projection
-#   3. Cascaded EC Specificity Tree
+#   3. Reaction-to-Substrate EC Tree
 #      - Dual-prototype (M=2) cosine query matching over 1,222 independent EC1-EC4 label embeddings (256D)
 #      - Exact FP32 log-space hard-product conditional chain: P(c) = sigmoid(z_c^cond) * P(p(c))
 #      - 6-term multi-objective loss (Standard BCE, EC4 CE, Cond BCE, Sibling Margin-ZLPR, Hier SupCon, Attn Entropy)
@@ -80,7 +80,7 @@ model:
   heads: 8
   dropout: 0.25
   input_dropout: 0.1
-  # Module 1: 3D Folding & Cleft-Burial Encoding
+  # Module 1: Sequence Conservation and Pocket-Structure Encoding
   use_input_prenorm: true
   use_gnn: true
   use_edge_encoder: true
@@ -113,7 +113,7 @@ model:
   use_global_esm_residual: true
   use_contrastive_head: true
   contrastive_dim: 256
-  # Module 3: Cascaded EC Specificity Tree
+  # Module 3: Reaction-to-Substrate EC Tree
   label_embed_dim: 256
   num_query_prototypes: 2
   query_proto_temp: 8.0

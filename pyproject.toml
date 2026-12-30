@@ -19,6 +19,12 @@ dependencies = [
   "tqdm",
 ]
 
+[project.optional-dependencies]
+esm3 = [
+  "esm>=3.1.0",
+  "huggingface-hub>=0.23.0",
+]
+
 [project.scripts]
 catree = "catree.cli:main"
 

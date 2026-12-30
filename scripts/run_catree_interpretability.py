@@ -23,7 +23,7 @@ specified in Supporting Information Method 1 Section 5 (5.1–5.5 & Table M1.5):
         * Sibling margin (Delta z_sib) uncertainty / error-detection AUROC
         * 256D SupCon embedding hierarchy separation vs. c26_04 & c26_07
   - 5.5 3-seed statistics (Mean +/- Std, ddof=1; two-sided paired Wilcoxon + BH-FDR q < 0.05 +
-        rank-biserial r_rb & Cliff's delta), cross-seed attribution reproducibility on shared 438
+        rank-biserial r_rb & Cliff's delta), cross-seed attribution reproducibility on shared 306
         ext2025+ext2026 proteins, and criteria-driven 3D PDB structural case studies + PyMOL scripts.
 """
 from __future__ import annotations
@@ -1903,7 +1903,7 @@ def aggregate_3seeds(seed_results: list[dict[str, Any]], out_dir: Path) -> dict[
         lines.append(f"- **{sk}**: `{fmt(sv['mean_a'])}` vs. `{fmt(sv['mean_b'])}` (`r_rb={fmt(sv['r_rb'],3)}`, `q={q:.2e}`)")
     lines.append(f"- **Dual-Prototype**: MultiEC div = `{fmt(proto_agg['multi_proto_div_mean'])}` vs. SingleEC div = `{fmt(proto_agg['single_proto_div_mean'])}` | PSI = `{fmt(proto_agg['multi_psi_mean'])}` | Distinct-Assignment Rate = `{fmt(proto_agg['multi_distinct_assignment_rate'])}` | Spatial CosDist = `{fmt(proto_agg['multi_spatial_cos_dist_mean'])}`")
     lines.append(f"- **Sibling Margin Error Detection AUROC**: Test = `{fmt(sib_agg['sibling_margin_test']['error_detection_auroc_sibling_margin'])}` (Corr `{fmt(sib_agg['sibling_margin_test']['margin_correct_mean'],2)}` vs Err `{fmt(sib_agg['sibling_margin_test']['margin_error_mean'],2)}`) | Ext = `{fmt(sib_agg['sibling_margin_ext']['error_detection_auroc_sibling_margin'])}`")
-    lines.append("\n## 5.5 Cross-Seed Reproducibility (Shared 438 ext2025 + ext2026)\n")
+    lines.append("\n## 5.5 Cross-Seed Reproducibility (Shared 306 ext2025 + ext2026)\n")
     for view, rv in repro_pairs.items():
         lines.append(f"- **`{view}`**: Mean Spearman ρ = `{rv['overall_spearman_rho_mean']:.4f}` | Mean Top-10% Jaccard = `{rv['overall_top10_jaccard_mean']:.4f}`")
 

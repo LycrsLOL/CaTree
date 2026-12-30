@@ -251,7 +251,7 @@ class TreeLabelEmbeddingEncoder(nn.Module):
 
 
 class TreeConditionalReactionHead(nn.Module):
-    """CaTree Module 3 — Cascaded EC Specificity Tree.
+    """CaTree Module 3 — Reaction-to-Substrate EC Tree.
 
     Fused Conditional Cascaded Chain Decomposition + Dual-Prototype Cosine Matching Head.
 
@@ -546,9 +546,9 @@ class CaTree(nn.Module):
     """CaTree: Coupling 3D Catalytic Microenvironments with Conditional EC Hierarchy.
 
     Three coupled architectural modules:
-      1. 3D Folding & Cleft-Burial Encoding (`input_proj`, `node_geom_proj`, `edge_encoder`)
+      1. Sequence Conservation and Pocket-Structure Encoding (`input_proj`, `node_geom_proj`, `edge_encoder`)
       2. Catalytic Microenvironment Aggregation (`backbone`, `pooling`, `global_esm_proj`, `contrastive_proj`)
-      3. Cascaded EC Specificity Tree (`hierarchical_reaction_conditioning`)
+      3. Reaction-to-Substrate EC Tree (`hierarchical_reaction_conditioning`)
     """
 
     def __init__(
@@ -620,7 +620,7 @@ class CaTree(nn.Module):
         self.use_global_esm_residual = bool(use_global_esm_residual)
         self.use_contrastive_head = bool(use_contrastive_head)
 
-        # Module 1: 3D Folding & Cleft-Burial Encoding
+        # Module 1: Sequence Conservation and Pocket-Structure Encoding
         input_layers: list[nn.Module] = []
         if self.use_input_prenorm:
             # Normalize raw ESM-3 channels (which can contain extreme outlier dimensions)
@@ -743,7 +743,7 @@ class CaTree(nn.Module):
         else:
             self.contrastive_proj = None
 
-        # Module 3: Cascaded EC Specificity Tree
+        # Module 3: Reaction-to-Substrate EC Tree
         self.hierarchical_reaction_conditioning = TreeConditionalReactionHead(
             hidden_dim=hidden_dim,
             num_classes=num_classes,

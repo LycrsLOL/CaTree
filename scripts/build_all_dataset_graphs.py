@@ -9,10 +9,10 @@ Policy (`complete_experimental_else_predicted`, zero structure completion):
     reference graph directory, stripping unused legacy fields and storing edge_index as int32.
 
 Outputs:
-  - <out_dir>/<uid>[_<pdb>].pt   (35,431 unique graphs covering all 5 CSVs)
+  - <out_dir>/<uid>[_<pdb>].pt   (unique graphs covering all 5 CSVs)
   - <manifest_dir>/graphs_build_summary.json
-  - <manifest_dir>/graphs_seed42_and_ext.txt   (28,438 filenames)
-  - <manifest_dir>/graphs_all_3seeds_and_ext.txt (35,431 filenames)
+  - <manifest_dir>/graphs_seed42_and_ext.txt   (28,306 filenames)
+  - <manifest_dir>/graphs_all_3seeds_and_ext.txt (all 3-seed + external filenames)
 """
 from __future__ import annotations
 

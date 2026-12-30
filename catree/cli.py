@@ -156,6 +156,39 @@ def cmd_build_graphs(args: argparse.Namespace) -> None:
     print(summary)
 
 
+def cmd_predict(args: argparse.Namespace) -> None:
+    from .inference import run_predict
+
+    setup_logging(None, "predict", timestamped=False)
+    result = run_predict(
+        checkpoints=args.checkpoint,
+        fasta=args.fasta,
+        sequence=args.sequence,
+        protein_id=args.protein_id,
+        pdb=args.pdb,
+        pdb_dir=args.pdb_dir,
+        thresholds_paths=args.thresholds,
+        embeddings_pt=args.embeddings_pt,
+        esm3_model=args.esm3_model,
+        esm3_weights=args.esm3_weights,
+        device=args.device,
+        cutoff=args.cutoff,
+        min_coverage=args.min_coverage,
+        top_k=args.top_k,
+        output_json=args.output,
+        output_tsv=args.output_tsv,
+    )
+    print(f"CaTree Prediction Summary (n={result['num_proteins']}, HVR={result['hierarchy_violation_rate']:.4%})")
+    for rec in result["predictions"]:
+        ec4_str = ";".join(f"{x['ec']}({x['probability']:.3f})" for x in rec["predicted"]["ec4"]) or "<none>"
+        ec3_str = ";".join(x["ec"] for x in rec["predicted"]["ec3"]) or "<none>"
+        margin_str = "NA" if rec["ec4_sibling_logit_margin"] is None else f"{rec['ec4_sibling_logit_margin']:.2f}"
+        print(
+            f"  {rec['protein_id']} | len={rec['sequence_length']} cov={rec['structure_coverage']:.2%} "
+            f"| EC3={ec3_str} | EC4={ec4_str} | Delta_z_sib={margin_str}"
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="catree")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -218,6 +251,47 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--overwrite", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_build_graphs)
+
+    p = sub.add_parser(
+        "predict",
+        help="End-to-end EC1-EC4 prediction from raw FASTA sequence(s) and PDB/mmCIF 3D structure(s).",
+    )
+    p.add_argument("--fasta", help="Path to input FASTA file (single or multi-sequence).")
+    p.add_argument("--sequence", help="Raw amino acid sequence string (alternative to --fasta).")
+    p.add_argument("--protein-id", default="query", help="Protein identifier when using --sequence.")
+    p.add_argument("--pdb", help="Path to PDB or mmCIF structure file (for single-protein prediction).")
+    p.add_argument("--pdb-dir", help="Directory containing <id>.pdb / <id>.cif / AF-<id>-F1-model_v*.cif files.")
+    p.add_argument(
+        "--checkpoint",
+        nargs="+",
+        required=True,
+        help="One or more trained CaTree checkpoint files (e.g. Seed 41-43 best.pt for ensembling).",
+    )
+    p.add_argument(
+        "--thresholds",
+        nargs="+",
+        help="Optional calibrated threshold JSON file(s) matching --checkpoint (otherwise read from checkpoint).",
+    )
+    p.add_argument(
+        "--embeddings-pt",
+        help="Optional precomputed [L, 1536] residue embedding .pt file (or directory of <id>.pt) to skip ESM-3.",
+    )
+    p.add_argument(
+        "--esm3-model",
+        default="esm3_sm_open_v1",
+        help="ESM-3 open-weights identifier (default: esm3_sm_open_v1, 1.4B, sequence track only).",
+    )
+    p.add_argument(
+        "--esm3-weights",
+        help="Optional local path to esm3_sm_open_v1.pth for offline inference.",
+    )
+    p.add_argument("--device", default="auto", help="Execution device: auto, cuda, or cpu.")
+    p.add_argument("--cutoff", type=float, default=10.0, help="C-alpha 3D contact graph cutoff radius in Angstroms.")
+    p.add_argument("--min-coverage", type=float, default=0.8, help="Minimum structure-to-sequence coverage.")
+    p.add_argument("--top-k", type=int, default=5, help="Number of top EC4 candidates to report per protein.")
+    p.add_argument("--output", "--output-json", dest="output", help="Optional path to write structured JSON predictions.")
+    p.add_argument("--output-tsv", help="Optional path to write tabular TSV predictions.")
+    p.set_defaults(func=cmd_predict)
 
     return parser
 
